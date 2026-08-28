@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Publicação de Livros na Amazon — preparação, capa, eBook e KDP</title>
+<meta name="description" content="Publicação assistida de livros na Amazon KDP: preparação do original, diagramação, capa, conversão de eBook (EPUB) e cadastro completo no KDP. Também estratégia para concursos literários." />
+<meta name="author" content="Lucas Dórea Cardoso" />
+<meta property="og:title" content="Publicação de Livros na Amazon" />
+<meta property="og:description" content="Do original ao Kindle e impresso — com estratégia para prêmios literários." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📖%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#fbf9f6; --surface:#ffffff; --text:#1c1a17; --muted:#5c574f;
+    --border:#e7e1d8; --accent:#7a4a2b; --accent-ink:#ffffff; --soft:#f2ede5;
+    --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#16140f; --surface:#211d17; --text:#f0ebe2; --muted:#a8a094;
+      --border:#332c22; --accent:#d79b6c; --accent-ink:#1a1409; --soft:#1d1a14;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  h2{font-size:1.7rem;margin-bottom:.4rem}
+  h2 + .lead{margin-bottom:1.8rem}
+  section{padding:56px 0;border-top:1px solid var(--border)}
+  .lead{color:var(--muted);font-size:1.05rem}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:700;letter-spacing:-.02em;font-size:1.05rem}
+  .brand span{color:var(--accent)}
+  nav a{color:var(--muted);margin-left:20px;font-size:.92rem}
+  nav a:hover{color:var(--text);text-decoration:none}
+  @media(max-width:640px){nav{display:none}}
+
+  /* hero */
+  .hero{padding:76px 0 60px;border-top:none}
+  .hero h1{font-size:2.5rem;margin-bottom:1rem}
+  @media(max-width:640px){.hero h1{font-size:1.9rem}}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:640px}
+  .cta{display:inline-flex;gap:10px;flex-wrap:wrap;margin-top:2rem}
+  .btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;font-size:.95rem}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{text-decoration:none;opacity:.92}
+  .btn-ghost{border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{text-decoration:none;background:var(--soft)}
+
+  /* lists / grids */
+  .grid{display:grid;gap:18px}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .cols-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:800px){.cols-3,.cols-2{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .card h3{font-size:1.15rem;margin-bottom:.5rem}
+  .price{font-size:1.35rem;font-weight:700;color:var(--accent);margin:.3rem 0 .8rem}
+  .price small{display:block;font-size:.8rem;font-weight:500;color:var(--muted)}
+  .card ul{list-style:none;font-size:.93rem;color:var(--muted)}
+  .card li{padding:4px 0 4px 22px;position:relative}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .featured{outline:2px solid var(--accent)}
+  .tag{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;background:var(--soft);color:var(--muted);padding:3px 8px;border-radius:999px;margin-bottom:.6rem}
+
+  ol.steps{counter-reset:s;list-style:none;display:grid;gap:14px}
+  ol.steps li{position:relative;padding-left:44px;color:var(--muted)}
+  ol.steps li strong{color:var(--text);display:block}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.85rem;font-weight:700}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.85rem;background:var(--surface);border:1px solid var(--border);padding:6px 12px;border-radius:999px;color:var(--muted)}
+
+  .case{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;box-shadow:var(--shadow)}
+  .case .tag{background:var(--accent);color:var(--accent-ink)}
+
+  dl.faq dt{font-weight:600;margin-top:16px}
+  dl.faq dd{color:var(--muted);margin-top:.2rem}
+
+  .contact a.big{font-size:1.15rem;font-weight:600}
+  footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);font-size:.88rem}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">ludoc<span>·</span>livros</div>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#pacotes">Pacotes</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#caso">Caso</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="topo">
+    <h1>Seu livro publicado na Amazon, com acabamento profissional.</h1>
+    <p>
+      Cuido de toda a parte técnica da publicação — preparação do original, diagramação,
+      capa, conversão do eBook e o cadastro completo no Amazon KDP (Kindle e impresso).
+      Você escreve; eu coloco no ar do jeito certo. Também oriento inscrição em prêmios literários.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:devhk0@gmail.com?subject=Or%C3%A7amento%20-%20publica%C3%A7%C3%A3o%20de%20livro">Pedir orçamento</a>
+      <a class="btn btn-ghost" href="#pacotes">Ver pacotes e preços</a>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <h2>O que eu faço</h2>
+    <p class="lead">Da pasta com o manuscrito até a página do livro na Amazon.</p>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Preparação do original</h3>
+        <p style="color:var(--muted);font-size:.93rem">Padronização de capítulos, estrutura para sumário navegável, formatação de diálogos, página de créditos. Revisão de texto como opcional.</p>
+      </div>
+      <div class="card">
+        <h3>Miolo e capa</h3>
+        <p style="color:var(--muted);font-size:.93rem">Diagramação do miolo para impressão sob demanda (6×9" e outros), capa completa com lombada calculada, capa do Kindle nas especificações exatas.</p>
+      </div>
+      <div class="card">
+        <h3>eBook (EPUB)</h3>
+        <p style="color:var(--muted);font-size:.93rem">Conversão para eBook reflowable, sumário automático, capa embutida, validação no Kindle Previewer e correção dos erros mais comuns.</p>
+      </div>
+      <div class="card">
+        <h3>Publicação no KDP</h3>
+        <p style="color:var(--muted);font-size:.93rem">Conta de autor, entrevista fiscal, metadados, categorias, palavras-chave, declaração de IA, DRM, KDP Select, preço e royalties.</p>
+      </div>
+      <div class="card">
+        <h3>Descoberta na loja</h3>
+        <p style="color:var(--muted);font-size:.93rem">Sinopse que converte, escolha de categorias e palavras-chave, página de autor no Author Central.</p>
+      </div>
+      <div class="card">
+        <h3>Prêmios e editais</h3>
+        <p style="color:var(--muted);font-size:.93rem">Leitura do edital, checagem de elegibilidade e ajuste da publicação para concorrer — ex.: Prêmio Kindle de Literatura.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pacotes">
+    <h2>Pacotes</h2>
+    <p class="lead">Valor fechado por projeto. 50% para iniciar, 50% na entrega dos arquivos aprovados. Uma rodada de ajustes inclusa.</p>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="tag">Digital</span>
+        <h3>eBook Essencial</h3>
+        <div class="price">a partir de R$ 900 <small>prazo típico: 5–7 dias úteis</small></div>
+        <ul>
+          <li>Formatação do original</li>
+          <li>Conversão e validação do EPUB</li>
+          <li>Capa adequada ao Kindle</li>
+          <li>Cadastro completo no KDP</li>
+          <li>Orientação de preço e royalties</li>
+        </ul>
+      </div>
+      <div class="card featured">
+        <span class="tag">Mais pedido</span>
+        <h3>Kindle + Impresso</h3>
+        <div class="price">a partir de R$ 1.800 <small>prazo típico: 10–15 dias úteis</small></div>
+        <ul>
+          <li>Tudo do Essencial</li>
+          <li>Miolo 6×9" para impressão sob demanda</li>
+          <li>Capa completa com lombada</li>
+          <li>Publicação do paperback</li>
+          <li>Revisão de prova</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Completo</span>
+        <h3>Completo + Estratégia</h3>
+        <div class="price">a partir de R$ 3.500 <small>prazo típico: 3–5 semanas</small></div>
+        <ul>
+          <li>Tudo dos anteriores</li>
+          <li>Revisão de texto</li>
+          <li>Metadados e SEO de loja</li>
+          <li>Estratégia de lançamento e editais</li>
+          <li>30 dias de suporte pós-publicação</li>
+        </ul>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-top:16px">
+      Add-ons: revisão de texto avulsa · capa premium · registro de ISBN próprio · página de autor.
+      O texto é seu — os arquivos finais e as contas ficam no seu nome.
+    </p>
+  </section>
+
+  <section id="processo">
+    <h2>Como funciona</h2>
+    <p class="lead">Processo previsível, com você aprovando cada etapa.</p>
+    <ol class="steps">
+      <li><strong>Conversa e orçamento</strong> Você me manda o manuscrito e o que já tem (capa, ideias). Eu devolvo escopo, prazo e valor.</li>
+      <li><strong>Preparação dos arquivos</strong> Limpo e estruturo o texto, monto miolo e capa conforme o pacote.</li>
+      <li><strong>eBook e revisão</strong> Gero o EPUB, valido no previewer e te envio para leitura.</li>
+      <li><strong>Cadastro no KDP</strong> Configuro a publicação: metadados, categorias, palavras-chave, preço, KDP Select.</li>
+      <li><strong>Publicação e ajustes</strong> Você aprova e publica. Acompanho até o livro ficar "à venda".</li>
+    </ol>
+  </section>
+
+  <section id="caso">
+    <h2>Caso</h2>
+    <div class="case">
+      <span class="tag">Em publicação · 2026</span>
+      <h3>O Círculo das Almas — romance, Cleide Moreira</h3>
+      <p style="color:var(--muted);margin:.6rem 0 1rem">
+        Romance de ~400 páginas. Preparei o original (padronização de 26 capítulos, sumário navegável,
+        formatação de diálogos), produzi o miolo 6×9" e a capa completa, gerei e validei o eBook em EPUB,
+        configurei toda a publicação no KDP e estruturei a inscrição no <strong>Prêmio Kindle de Literatura</strong>
+        (KDP Select, palavra-chave, categoria e prazo do edital).
+      </p>
+      <p style="font-size:.9rem;color:var(--muted)">Link da Amazon assim que estiver no ar.</p>
+    </div>
+  </section>
+
+  <section id="ferramentas">
+    <h2>Ferramentas e competências</h2>
+    <div class="chips">
+      <span class="chip">Amazon KDP (Kindle + paperback)</span>
+      <span class="chip">EPUB / eBook reflowable</span>
+      <span class="chip">Kindle Create · Kindle Previewer</span>
+      <span class="chip">pandoc</span>
+      <span class="chip">Diagramação de miolo (POD)</span>
+      <span class="chip">Design e specs de capa</span>
+      <span class="chip">Automação em Python</span>
+      <span class="chip">Metadados e SEO de loja</span>
+      <span class="chip">ISBN · direitos autorais</span>
+      <span class="chip">Editais e prêmios literários</span>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Perguntas frequentes</h2>
+    <dl class="faq">
+      <dt>Quanto custa publicar na Amazon?</dt>
+      <dd>A Amazon não cobra para publicar. Ela fica com uma parte de cada venda (no plano de 70%, o autor recebe cerca de 70% do preço). Meu serviço é a produção e o cadastro — valor fechado por projeto.</dd>
+      <dt>As contas ficam no meu nome?</dt>
+      <dd>Sim. A conta do KDP, os royalties e os direitos são sempre da autora ou do autor. Eu configuro; você é a titular.</dd>
+      <dt>Vocês revisam o texto?</dt>
+      <dd>Revisão de texto é opcional (add-on ou incluída no pacote Completo). A formatação básica de diálogos e estrutura já entra em todos os pacotes.</dd>
+      <dt>Dá para publicar só o eBook?</dt>
+      <dd>Dá. O pacote Essencial cobre exatamente isso. O impresso pode vir depois.</dd>
+      <dt>Consigo concorrer a prêmios?</dt>
+      <dd>Sim — vários prêmios aceitam livros autopublicados. Eu leio o edital e ajusto a publicação para atender aos requisitos.</dd>
+    </dl>
+  </section>
+
+  <section id="contato" class="contact">
+    <h2>Contato</h2>
+    <p class="lead">Me conte sobre o livro: gênero, número de páginas ou palavras, e o que você já tem pronto.</p>
+    <p><a class="big" href="mailto:devhk0@gmail.com?subject=Or%C3%A7amento%20-%20publica%C3%A7%C3%A3o%20de%20livro&body=Livro%3A%20%0AG%C3%AAnero%3A%20%0ATamanho%20(p%C3%A1ginas%2Fpalavras)%3A%20%0AJ%C3%A1%20tenho%3A%20(capa%3F%20texto%20revisado%3F)%0APrazo%20desejado%3A%20">devhk0@gmail.com</a></p>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:8px">Resposta em até 2 dias úteis.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Publicação assistida de livros · Lucas Dórea Cardoso (<a href="https://github.com/Lucasdoreac">ludoc</a>)</p>
+    <p style="margin-top:4px">Portfólio geral: <a href="https://lucasdoreac.github.io">lucasdoreac.github.io</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
