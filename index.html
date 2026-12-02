@@ -33,6 +33,13 @@
     .estimativa { background: color-mix(in srgb, var(--carimbo) 10%, transparent); border-radius: 4px; padding: .9rem 1rem; font-size: .9375rem; }
     .estimativa strong { font-size: 1.1rem; color: var(--carimbo); }
 
+    .aviso-ed { max-width: 60ch; margin: 1.5rem 0; border-left: 4px solid var(--carimbo); padding: .9rem 1rem; background: color-mix(in srgb, var(--carimbo) 8%, transparent); border-radius: 0 6px 6px 0; }
+    .aviso-ed h3 { margin: 0 0 .5rem; font-size: 1.0625rem; }
+    .aviso-ed p { margin: .4rem 0; }
+    .a-definir { max-width: 42rem; display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.25rem; margin: 1rem 0; }
+    .a-definir dt { font-weight: 700; }
+    .a-definir dd { margin: 0; color: var(--apagado); }
+
     .requisitos h3 { margin-top: 2rem; }
     .requisitos ul { margin: .75rem 0; padding: 0 0 0 1.25rem; }
     .requisitos li { margin: .4rem 0; }
@@ -73,6 +80,12 @@
       <h2 id="o-que-t">O que eu faço</h2>
       <p>Trabalho com autores que têm o texto pronto e precisam do caminho até o livro físico ou digital. Sem gráfica de lote mínimo, sem cessão de direitos. Na Amazon (KDP), o autor recebe 60% do preço de lista do impresso menos o custo de impressão (50% abaixo de US$ 9,99) e 35% ou 70% no eBook, conforme as <a href="https://kdp.amazon.com/en_US/help/topic/G201834330" rel="noopener noreferrer">regras do impresso</a> e do <a href="https://kdp.amazon.com/en_US/help/topic/G200634500" rel="noopener noreferrer">eBook</a> (consultadas em 02/12/2026).</p>
       <p>O resultado é um arquivo PDF pronto para impressão sob demanda (KDP, Lulu, IngramSpark) e um EPUB/MOBI para distribuição direta.</p>
+
+      <aside class="aviso-ed" aria-labelledby="aviso-kdp-t">
+        <h3 id="aviso-kdp-t">Livro impresso pelo KDP não é vendido na Amazon.com.br</h3>
+        <p>A ajuda oficial do KDP diz: “amazon.com.br, amazon.com.in e amazon.com.mx não oferecem suporte à distribuição de livros com capa comum e capa dura”.</p>
+        <p>Na prática: um livro impresso publicado pelo KDP aparece nas lojas da Amazon de outros países, mas não na loja brasileira. Fonte: <a href="https://kdp.amazon.com/pt_BR/help/topic/G201834280" rel="noopener noreferrer">Direitos de distribuição de livros com capa comum e com capa dura</a> (consultada em 02/12/2026).</p>
+      </aside>
 
       <ol class="etapas-lista" aria-label="Etapas do processo">
         <li>
@@ -140,6 +153,15 @@
       </div>
     </section>
 
+    <section aria-labelledby="preco-t">
+      <h2 id="preco-t">Preço e prazo</h2>
+      <dl class="a-definir">
+        <dt>Preço</dt><dd>a definir pelo Lucas</dd>
+        <dt>Prazo</dt><dd>a definir pelo Lucas</dd>
+      </dl>
+      <p>A estimativa acima usa dados fictícios e não é orçamento.</p>
+    </section>
+
     <section aria-labelledby="req-t" class="requisitos">
       <h2 id="req-t">Requisitos</h2>
 
@@ -164,8 +186,9 @@
 
     <section aria-labelledby="contato-ed-t">
       <h2 id="contato-ed-t">Interesse em publicar?</h2>
-      <p>Abra uma issue descrevendo o projeto: tipo de livro, tamanho estimado e onde quer vender.</p>
-      <a href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new" class="acao">Falar sobre meu livro →</a>
+      <p>Mande uma mensagem pelo WhatsApp com o tipo de livro, o tamanho estimado e onde quer vender.</p>
+      <a href="https://wa.me/5561993580909" class="acao" rel="noopener noreferrer">WhatsApp: +55 61 99358-0909</a>
+      <p>Quem prefere o GitHub pode <a href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new">abrir uma issue</a>.</p>
     </section>
 
   </main>
